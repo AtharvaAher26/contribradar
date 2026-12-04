@@ -31,9 +31,9 @@ GitHub Search API ──► candidate issues (labels + language + topics)
 | Issue older than 6 months / repo archived | reject |
 
 ## Build plan (December 2026, ~1 day — reuses JobFinder architecture)
-- Block 1: GitHub search queries + health scorer; verify on live data.
-- Block 2: Telegram digest + seen-dedup (never repeat an issue).
-- Block 3: pipeline tracker (simple CLI/CSV like tracker.py).
+- Block 1: GitHub search queries + health scorer; verify on live data. ✅
+- Block 2: Telegram digest + seen-dedup (never repeat an issue). ✅ (v2: `scan --notify`, or `"notify": true` in config.json; seen-dedup shipped in v1)
+- Block 3: pipeline tracker (simple CLI/CSV like tracker.py). ✅
 - Stack: Python, GitHub REST API, SQLite/JSON state. Running cost ₹0.
 
 ## Success definition

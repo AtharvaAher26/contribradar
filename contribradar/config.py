@@ -45,6 +45,9 @@ DEFAULT_CONFIG: dict = {
     # Fetch issue comments (needed for the maintainer-reply and collision
     # signals) for at most this many candidates per scan.
     "max_comment_fetches": 40,
+    # Send the digest to Telegram after a scan (needs TELEGRAM_BOT_TOKEN and
+    # TELEGRAM_CHAT_ID in the environment). The scan --notify flag overrides.
+    "notify": False,
 }
 
 

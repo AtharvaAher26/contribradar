@@ -22,6 +22,7 @@ from pathlib import Path
 
 from .config import github_token, load_config, write_default_config
 from .digest import render_digest
+from .notify import send_digest
 from .github_client import GitHubClient, GitHubError, build_issue_query, repo_full_name_from_issue
 from .scoring import ScoreResult, score_issue
 from .tracker import Pipeline, SeenSet, TransitionError
@@ -200,6 +201,13 @@ def run_scan(args: argparse.Namespace, client: GitHubClient | None = None) -> in
             print(f"    + {reason}")
         for flag in score.flags:
             print(f"    ! {flag}")
+
+    # 5. Optional Telegram delivery (--notify flag beats the config setting).
+    notify = getattr(args, "notify", None)
+    if notify is None:
+        notify = bool(config.get("notify"))
+    if notify:
+        send_digest(digest_text, paths["digest"])
     return 0
 
 
@@ -257,6 +265,10 @@ def main(argv: list[str] | None = None) -> int:
     scan_p = sub.add_parser("scan", help="search GitHub, score candidates, write the digest")
     scan_p.add_argument("--include-seen", action="store_true",
                         help="reconsider issues surfaced by earlier scans")
+    scan_p.add_argument("--notify", action="store_true", default=None,
+                        help="send the digest to Telegram (overrides the config "
+                             "'notify' setting; needs TELEGRAM_BOT_TOKEN and "
+                             "TELEGRAM_CHAT_ID)")
     sub.add_parser("digest", help="re-render digest.md from the last scan")
 
     track_p = sub.add_parser("track", help="manage the contribution pipeline")
